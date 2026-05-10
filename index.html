@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IF HISTORY — 歴史のタラれば</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/title.css">
+</head>
+<body>
+  <div class="title-page">
+
+    <!-- タイトル -->
+    <header class="title-header">
+      <div class="title-logo">IF HISTORY</div>
+      <div class="title-subtitle">世界遺産で歴史のタラればを体験する</div>
+    </header>
+
+    <!-- APIキー設定 -->
+    <section class="api-section">
+      <details id="api-details">
+        <summary>
+          Claude API キー設定
+          <span class="api-key-saved" id="api-key-status"></span>
+        </summary>
+        <div class="api-input-row">
+          <input
+            type="password"
+            id="api-key-input"
+            placeholder="sk-ant-..."
+            autocomplete="off"
+          >
+          <button class="btn-save-key" id="btn-save-key">保存</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- 世界遺産選択 -->
+    <section class="location-section">
+      <div class="section-heading">世界遺産を選ぶ</div>
+      <div class="location-cards" id="location-cards">
+        <!-- JS で動的生成 -->
+      </div>
+    </section>
+
+    <!-- シナリオ選択 -->
+    <section class="scenario-section" id="scenario-section">
+      <div class="section-heading">タラれば・シナリオを選ぶ</div>
+      <div class="scenario-list" id="scenario-list">
+        <!-- JS で動的生成 -->
+      </div>
+    </section>
+
+    <!-- スタートボタン -->
+    <section class="start-section" id="start-section">
+      <button class="btn-start" id="btn-start">冒険を始める</button>
+    </section>
+
+  </div>
+
+  <script>
+    const BASE = '';
+    let locationsData = null;
+    let selectedLocation = null;
+    let selectedScenario = null;
+
+    // APIキー
+    const apiKeyInput = document.getElementById('api-key-input');
+    const apiKeyStatus = document.getElementById('api-key-status');
+    const btnSaveKey = document.getElementById('btn-save-key');
+    const apiDetails = document.getElementById('api-details');
+
+    function updateApiKeyStatus() {
+      const saved = localStorage.getItem('if_history_api_key');
+      if (saved) {
+        apiKeyStatus.textContent = '✓ 保存済み';
+        apiKeyInput.value = saved;
+      } else {
+        apiKeyStatus.textContent = '';
+        apiDetails.open = true;
+      }
+    }
+
+    btnSaveKey.addEventListener('click', () => {
+      const key = apiKeyInput.value.trim();
+      if (!key) { alert('APIキーを入力してください'); return; }
+      localStorage.setItem('if_history_api_key', key);
+      updateApiKeyStatus();
+      apiDetails.open = false;
+    });
+
+    updateApiKeyStatus();
+
+    // ロケーション一覧を描画
+    async function loadLocations() {
+      const res = await fetch('data/locations.json');
+      locationsData = await res.json();
+      renderLocationCards(locationsData.locations);
+    }
+
+    function renderLocationCards(locations) {
+      const container = document.getElementById('location-cards');
+      container.innerHTML = '';
+      locations.forEach(loc => {
+        const card = document.createElement('div');
+        card.className = 'location-card';
+        card.dataset.id = loc.id;
+        card.innerHTML = `
+          <img class="card-img" src="${loc.background_day}" alt="${loc.name}" loading="lazy">
+          <div class="card-body">
+            <div class="card-name">${loc.name}</div>
+            <div class="card-country">${loc.country} ／ ${loc.era}</div>
+            <div class="card-desc">${loc.description}</div>
+          </div>
+        `;
+        card.addEventListener('click', () => selectLocation(loc, card));
+        container.appendChild(card);
+      });
+    }
+
+    function selectLocation(loc, cardEl) {
+      document.querySelectorAll('.location-card').forEach(c => c.classList.remove('selected'));
+      cardEl.classList.add('selected');
+      selectedLocation = loc;
+      selectedScenario = null;
+      renderScenarios(loc.scenarios);
+      document.getElementById('start-section').classList.remove('visible');
+    }
+
+    function renderScenarios(scenarios) {
+      const section = document.getElementById('scenario-section');
+      const list = document.getElementById('scenario-list');
+      list.innerHTML = '';
+      scenarios.forEach(sc => {
+        const item = document.createElement('div');
+        item.className = 'scenario-item';
+        item.innerHTML = `
+          <div class="scenario-title">${sc.title}</div>
+          <div class="scenario-desc">${sc.description}</div>
+        `;
+        item.addEventListener('click', () => selectScenario(sc, item));
+        list.appendChild(item);
+      });
+      section.classList.add('visible');
+    }
+
+    function selectScenario(sc, itemEl) {
+      document.querySelectorAll('.scenario-item').forEach(i => i.classList.remove('selected'));
+      itemEl.classList.add('selected');
+      selectedScenario = sc;
+      document.getElementById('start-section').classList.add('visible');
+    }
+
+    // ゲーム開始
+    document.getElementById('btn-start').addEventListener('click', () => {
+      if (!localStorage.getItem('if_history_api_key')) {
+        alert('Claude APIキーを保存してから始めてください。');
+        apiDetails.open = true;
+        return;
+      }
+      if (!selectedLocation || !selectedScenario) return;
+      const params = new URLSearchParams({
+        location: selectedLocation.id,
+        scenario: selectedScenario.id
+      });
+      window.location.href = `game.html?${params.toString()}`;
+    });
+
+    loadLocations();
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "locations": [
+    {
+      "id": "colosseum",
+      "name": "コロッセオ",
+      "nameEn": "Colosseum",
+      "country": "イタリア・ローマ",
+      "era": "紀元72年〜476年（西ローマ帝国）",
+      "description": "古代ローマ最大の円形闘技場。剣闘士たちの戦いが繰り広げられた場所。",
+      "background_day": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=1920&q=80",
+      "background_night": "https://images.unsplash.com/photo-1529154036614-a60975f5c760?w=1920&q=80",
+      "scenarios": [
+        {
+          "id": "what_if_rome_survived",
+          "title": "もし西ローマ帝国が滅びなかったら？",
+          "description": "476年、オドアケルのクーデターが失敗。ロムルス・アウグストゥルスが帝国を立て直す世界線へ。",
+          "era_detail": "西暦475年秋、ローマ",
+          "initial_situation": "あなたはコロッセオを見下ろす元老院の議員席に座る若者。父は帝国の重鎮だったが、今朝、謀反に巻き込まれたとの急使が届いた。観客の歓声がむなしく響く中、あなたは決断を迫られている。"
+        },
+        {
+          "id": "what_if_gladiator_revolt",
+          "title": "もし剣闘士の大反乱が成功していたら？",
+          "description": "紀元前73年のスパルタクスの乱が勝利し、剣闘士たちがローマを掌握した世界線へ。",
+          "era_detail": "紀元前71年春、ローマ近郊",
+          "initial_situation": "あなたは解放された元奴隷の若者。スパルタクスが倒れた今、あなたが新しいローマの形を決める位置に立っている。コロッセオの砂の上で、仲間たちがあなたの言葉を待っている。"
+        }
+      ]
+    }
+  ]
+}

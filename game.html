@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IF HISTORY</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <div class="game-page">
+
+    <!-- ヘッダー -->
+    <header class="game-header">
+      <div class="game-logo">IF HISTORY</div>
+      <div class="game-header-btns">
+        <button class="btn-header" id="btn-log">ログ</button>
+        <button class="btn-header" id="btn-title">タイトルへ</button>
+      </div>
+    </header>
+
+    <!-- 背景画像 -->
+    <div id="bg-layer"></div>
+
+    <!-- ゲーム下部 -->
+    <div class="game-bottom">
+      <div class="chapter-indicator" id="chapter-indicator"></div>
+      <div id="speaker-box"></div>
+      <div id="text-box"></div>
+      <div id="choices-area" class="hidden"></div>
+      <div id="loading-area">
+        <div class="spinner"></div>
+        <span>シナリオを生成中…</span>
+      </div>
+      <div id="error-area">
+        <span id="error-message"></span>
+        <br>
+        <button class="btn-retry" id="btn-retry">もう一度試す</button>
+      </div>
+      <div id="ending-area">
+        <div id="historical-note"></div>
+        <div class="ending-btns">
+          <button class="btn-ending" id="btn-replay">もう一度プレイ</button>
+          <button class="btn-ending primary" id="btn-to-title">タイトルへ戻る</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ログモーダル -->
+  <div id="log-modal">
+    <div class="log-box">
+      <div class="log-header">
+        <h2>ログ</h2>
+        <button class="btn-close-log" id="btn-close-log">✕</button>
+      </div>
+      <div class="log-content" id="log-content"></div>
+    </div>
+  </div>
+
+  <script src="js/scenario.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
